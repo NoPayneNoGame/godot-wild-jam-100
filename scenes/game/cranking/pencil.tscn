@@ -1,0 +1,155 @@
+[gd_scene format=3 uid="uid://cp2k8beeacgn2"]
+
+[ext_resource type="Script" uid="uid://db75pe0yfnfvm" path="res://scenes/game/cranking/pencil.gd" id="1_p7ksa"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_scyer"]
+albedo_color = Color(1, 1, 0, 1)
+
+[sub_resource type="Gradient" id="Gradient_tfnk1"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.355)
+colors = PackedColorArray(0.171875, 0.171875, 0.171875, 1, 0.96484375, 0.74597585, 0.63575846, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_kwsr8"]
+gradient = SubResource("Gradient_tfnk1")
+fill_from = Vector2(0.5, 1)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_orbo3"]
+albedo_texture = SubResource("GradientTexture2D_kwsr8")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_24kva"]
+albedo_color = Color(0.8671875, 0.8671875, 0.8671875, 1)
+metallic = 1.0
+metallic_specular = 0.76
+roughness = 0.93
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uokfq"]
+albedo_color = Color(0.703125, 0.12090145, 0.37633556, 1)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_n4y2n"]
+height = 3.2556152
+radius = 0.080566406
+
+[sub_resource type="Animation" id="Animation_p7ksa"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_ia6f0"]
+resource_name = "inspect"
+length = 6.5666666
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.76666665, 0.96666664, 1.1332579, 1.266794, 1.4333334, 1.5431573, 1.7333051, 1.8337023, 2.10037, 2.366827, 2.6337056, 2.8999517, 3.366462, 4.166887, 5.3336897, 5.500225, 5.866972, 6.5666666),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(-0.015071936, -0.59906185, 0.18236616), Vector3(0.37864172, 0.60530174, -0.122163594), Vector3(0.6199485, 0.8542738, 0.15050408), Vector3(0.839795, 1.0983915, 0.13293216), Vector3(1.0233297, 1.2295986, 0.20092157), Vector3(1.3410988, 1.4567688, 0.3186374), Vector3(1.5279827, 1.5849997, 0.34949514), Vector3(1.213, 1.379, 0.271), Vector3(1.12, 1.347, 0.258), Vector3(1.012, 1.35, 0.238), Vector3(1.015, 1.138, 0.24), Vector3(0.315, 1.4, 0.126), Vector3(0.381, 1.437, 0.129), Vector3(1.265, 1.65, 0.353), Vector3(1.21, 1.62, 0.351), Vector3(1.297, 1.546, 0.361), Vector3(0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.76666665, 0.9667625, 1.1332579, 1.266794, 1.4333334, 1.5431573, 1.7333051, 1.833546, 1.8337023, 2.10037, 2.366827, 2.6337056, 2.8999517, 3.366462, 4.166887, 5.3336897, 5.500225, 6.5666666),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.72744685, -1.0452261, 0.76770955), Vector3(1.2743403, -0.08245921, 1.5377983), Vector3(-0.27748916, -0.10203416, 0.3553177), Vector3(0.11689699, -0.2789268, -0.41657254), Vector3(-0.43656844, 2.6443274, -2.3154209), Vector3(-0.20594884, 3.8920841, -2.4469516), Vector3(0.18151425, 6.0562925, -0.7452556), Vector3(0.2268928, 6.2831855, -0.98611104), Vector3(0.22627027, -0.007027084, -0.9866931), Vector3(0.2855406, 1.255768, 0.028323421), Vector3(0.22334163, 1.4267412, 0.07599393), Vector3(0.18745023, 1.0762968, -0.004520126), Vector3(0.2766729, 0.5040977, -0.105665475), Vector3(0.98337084, -1.4730134, 0.2836454), Vector3(0.90593857, -1.169094, 0.5307441), Vector3(0.40443146, 1.1467807, -0.17767349), Vector3(0.263973, 1.4571481, -0.09957355), Vector3(0.72744685, -1.0452261, 0.76770955)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_poda7"]
+_data = {
+&"RESET": SubResource("Animation_p7ksa"),
+&"inspect": SubResource("Animation_ia6f0")
+}
+
+[node name="Pencil" type="Area3D" unique_id=1867324720]
+transform = Transform3D(0.99999917, 0, 0, 0, 1, 0, 0, 0, 0.9999992, 0, 0, 0)
+script = ExtResource("1_p7ksa")
+
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="." unique_id=250601630]
+transform = Transform3D(0.17, 0, 0, 0, 0.17, 0, 0, 0, 0.17, 0, 0, 0)
+
+[node name="Full Pencil" type="CSGCylinder3D" parent="CSGCombiner3D" unique_id=255412542]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8510132, 0)
+radius = 0.35
+height = 17.199219
+sides = 6
+material = SubResource("StandardMaterial3D_scyer")
+
+[node name="Label3D" type="Label3D" parent="CSGCombiner3D/Full Pencil" unique_id=826337679]
+transform = Transform3D(-4.371139e-08, 0.5644624, 0.82545877, -1.0000001, -2.467344e-08, -3.6081946e-08, -3.5465477e-15, -0.82545877, 0.5644624, 0.2919, 7.751593, 0.14074704)
+text = "Don't"
+font_size = 96
+
+[node name="SharpenedTip" type="CSGCylinder3D" parent="CSGCombiner3D" unique_id=1793967470]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.656536, 0)
+radius = 0.35
+height = 1.58
+sides = 6
+cone = true
+material = SubResource("StandardMaterial3D_orbo3")
+
+[node name="SharpenedBody" type="CSGCylinder3D" parent="CSGCombiner3D" unique_id=2075270551]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.107512474, 0)
+radius = 0.35
+height = 15.52
+sides = 6
+material = SubResource("StandardMaterial3D_scyer")
+
+[node name="Label3D" type="Label3D" parent="CSGCombiner3D/SharpenedBody" unique_id=624391871]
+transform = Transform3D(-4.371139e-08, 0.5644624, 0.82545877, -1, -2.4673437e-08, -3.6081946e-08, 0, -0.82545877, 0.5644624, 0.2914068, 6.6751833, 0.14062348)
+text = "Do Drugs"
+font_size = 96
+
+[node name="Ferrule" type="CSGCylinder3D" parent="CSGCombiner3D" unique_id=1832257941]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -8.335718, 0)
+radius = 0.36
+height = 1.4
+sides = 16
+material = SubResource("StandardMaterial3D_24kva")
+
+[node name="Eraser2" type="CSGSphere3D" parent="CSGCombiner3D" unique_id=439856012]
+transform = Transform3D(1, 0, 0, 0, 1.42, 0, 0, 0, 1, 0, -9.043917, 0)
+radius = 0.35
+rings = 10
+material = SubResource("StandardMaterial3D_uokfq")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=216924521]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.015014648, 0)
+shape = SubResource("CylinderShape3D_n4y2n")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=671401363]
+root_motion_local = true
+libraries/ = SubResource("AnimationLibrary_poda7")
+
+[connection signal="input_event" from="." to="." method="_on_input_event"]

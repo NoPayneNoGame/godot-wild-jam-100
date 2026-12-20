@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://kto4xyugaijn"]
+
+[ext_resource type="Script" uid="uid://dr84pbygtahn1" path="res://scenes/game/cranking/generator.gd" id="1_dbk60"]
+[ext_resource type="ArrayMesh" uid="uid://7afyha6utab7" path="res://assets/models/meshes/generator_body.mesh" id="1_hfegr"]
+[ext_resource type="ArrayMesh" uid="uid://dm1kl7ycobnfy" path="res://assets/models/meshes/gear_big.mesh" id="2_dbk60"]
+[ext_resource type="Script" uid="uid://0k3tki48l1pv" path="res://scenes/game/cranking/gear.gd" id="3_i6pyl"]
+[ext_resource type="ArrayMesh" uid="uid://bu28lfugic70s" path="res://assets/models/meshes/gear_small.mesh" id="3_ps78s"]
+[ext_resource type="ArrayMesh" uid="uid://bfwxsiscgqx3g" path="res://assets/models/meshes/crank_handle.mesh" id="4_quotn"]
+[ext_resource type="Script" uid="uid://dlicthbu1i052" path="res://scenes/game/cranking/crank_handle.gd" id="5_quotn"]
+[ext_resource type="AudioStream" uid="uid://dqi684cigvxlr" path="res://assets/sounds/hand-crank-generator-slow_edited.wav" id="8_i6pyl"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_n4y2n"]
+height = 1.0361328
+radius = 0.30371094
+
+[node name="Generator" type="Node3D" unique_id=1096344070]
+script = ExtResource("1_dbk60")
+
+[node name="GeneratorBody" type="Node3D" parent="." unique_id=160419833]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.5644233)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="GeneratorBody" unique_id=802969189]
+mesh = ExtResource("1_hfegr")
+
+[node name="Gear Small" type="Node3D" parent="." unique_id=1524853256]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9631512, 0.016052723)
+script = ExtResource("3_i6pyl")
+gear_ratio = 0.25
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Gear Small" unique_id=1981765072]
+mesh = ExtResource("3_ps78s")
+
+[node name="Gear Big" type="Node3D" parent="." unique_id=1323395209 node_paths=PackedStringArray("linked_gear")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.436145, 0)
+script = ExtResource("3_i6pyl")
+gear_ratio = 1.0
+linked_gear = NodePath("../Gear Small")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Gear Big" unique_id=14933657]
+mesh = ExtResource("2_dbk60")
+
+[node name="Crank Handle" type="Node3D" parent="." unique_id=1770579351 node_paths=PackedStringArray("linked_gear", "audio")]
+transform = Transform3D(0.5778576, 0.8161376, 0, -0.8161376, 0.5778576, 0, 0, 0, 1, 0, 2.4376028, 0.04206419)
+script = ExtResource("5_quotn")
+crank_speed = 2.0
+linked_gear = NodePath("../Gear Big")
+audio = NodePath("../AudioStreamPlayer3D")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Crank Handle" unique_id=920605312]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.034550488)
+mesh = ExtResource("4_quotn")
+
+[node name="GrabArea" type="Area3D" parent="Crank Handle" unique_id=1322368678]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.006304115, -1.1216486, 1.8786564)
+input_capture_on_drag = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Crank Handle/GrabArea" unique_id=1292480139]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, -0.021972656)
+shape = SubResource("CylinderShape3D_n4y2n")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=1579273370]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4239538, 0)
+stream = ExtResource("8_i6pyl")
+
+[connection signal="clicked" from="Crank Handle" to="." method="_on_crank_handle_clicked"]
+[connection signal="cranked" from="Crank Handle" to="." method="_on_crank_handle_cranked"]
+[connection signal="revolutions_changed" from="Crank Handle" to="." method="_on_crank_handle_revolutions_changed"]

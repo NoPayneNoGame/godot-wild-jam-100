@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://ciqkkouagrq5e"]
+
+[ext_resource type="Script" uid="uid://cdhd08xvg2cpj" path="res://scenes/game/cranking/flip_board.gd" id="1_4gfhb"]
+[ext_resource type="PackedScene" uid="uid://bh1nywfj783n3" path="res://scenes/game/cranking/flipper.tscn" id="1_xt8sa"]
+[ext_resource type="Material" uid="uid://bie7l3l0smos2" path="res://resources/materials/generator_base.tres" id="3_q6k7r"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_na3th"]
+material = ExtResource("3_q6k7r")
+size = Vector3(2.5941162, 1.2354736, 0.19042969)
+
+[node name="FlipBoard" type="Node3D" unique_id=835184861]
+script = ExtResource("1_4gfhb")
+
+[node name="Flipper_1s" parent="." unique_id=1440734780 instance=ExtResource("1_xt8sa")]
+
+[node name="Flipper_10s" parent="." unique_id=1289238172 instance=ExtResource("1_xt8sa")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, 0)
+
+[node name="Flipper_100s" parent="." unique_id=9328135 instance=ExtResource("1_xt8sa")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 0)
+
+[node name="Flipper_1000s" parent="." unique_id=950286847 instance=ExtResource("1_xt8sa")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 0)
+
+[node name="Flipper_10000s" parent="." unique_id=1176409703 instance=ExtResource("1_xt8sa")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1088468378]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.98968506, 0.11773682, -0.08026272)
+mesh = SubResource("BoxMesh_na3th")
+
+[node name="Label3D" type="Label3D" parent="." unique_id=2002912090]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.94958955, 0.5497196, 0.014997356)
+shaded = true
+text = "REVOLUTIONS"
+font_size = 36
+
+[connection signal="increased_hundreds" from="." to="Flipper_100s" method="_on_number_increased"]
+[connection signal="increased_ones" from="." to="Flipper_1s" method="_on_number_increased"]
+[connection signal="increased_tens" from="." to="Flipper_10s" method="_on_number_increased"]
+[connection signal="increased_tenthousands" from="." to="Flipper_10000s" method="_on_number_increased"]
+[connection signal="increased_thousands" from="." to="Flipper_1000s" method="_on_number_increased"]

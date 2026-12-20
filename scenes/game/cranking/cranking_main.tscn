@@ -1,0 +1,249 @@
+[gd_scene format=3 uid="uid://ddli58yg34ch2"]
+
+[ext_resource type="Script" uid="uid://yxb55lma2a64" path="res://scenes/game/cranking/flash_hider.gd" id="1_87oxp"]
+[ext_resource type="PackedScene" uid="uid://kto4xyugaijn" path="res://scenes/game/cranking/generator.tscn" id="1_tt5n0"]
+[ext_resource type="Script" uid="uid://cwa5ubnbdhvhc" path="res://scenes/game/cranking/day_night_manager.gd" id="2_f3vly"]
+[ext_resource type="PackedScene" uid="uid://76f7salkds34" path="res://scenes/game/cranking/neon_bulb.tscn" id="2_f7m1f"]
+[ext_resource type="PackedScene" uid="uid://k3q71augyijq" path="res://scenes/game/cranking/analogue_clock.tscn" id="5_8vaf3"]
+[ext_resource type="Material" uid="uid://b6cxauusq6xjh" path="res://resources/materials/concrete by qwertygiy/concrete.tres" id="5_h5yqp"]
+[ext_resource type="PackedScene" uid="uid://ciqkkouagrq5e" path="res://scenes/game/cranking/flip_board.tscn" id="7_8vaf3"]
+[ext_resource type="AudioStream" uid="uid://bkikj5pjmje1w" path="res://assets/sounds/night-crickets-back-porch_edited.wav" id="8_87oxp"]
+[ext_resource type="Material" uid="uid://dosr88i83mjsu" path="res://resources/materials/black.tres" id="8_n0wq2"]
+
+[sub_resource type="Curve" id="Curve_n4y2n"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.32156867, 0), 0.0, 0.2741933, 0, 0, Vector2(0.5137255, 0.22580647), 2.7419362, 6.854839, 0, 0, Vector2(0.63529414, 0.82795703), 2.7419364, 1.6873436, 0, 0, Vector2(1, 1), 0.0, 2.0266483, 0, 0]
+point_count = 5
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_f7m1f"]
+
+[sub_resource type="Sky" id="Sky_h5yqp"]
+sky_material = SubResource("ProceduralSkyMaterial_f7m1f")
+
+[sub_resource type="Environment" id="Environment_f3vly"]
+background_mode = 2
+background_energy_multiplier = 15.46
+sky = SubResource("Sky_h5yqp")
+tonemap_mode = 4
+tonemap_white = 16.0
+tonemap_agx_contrast = 1.5
+glow_enabled = true
+glow_intensity = 0.75
+glow_bloom = 0.1
+glow_hdr_threshold = 0.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_n4y2n"]
+albedo_color = Color(0.671875, 0.671875, 0.671875, 1)
+metallic = 1.0
+metallic_specular = 0.36
+roughness = 0.6
+
+[node name="CrankingMain" type="Node3D" unique_id=24946117]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=850299741]
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1718538363]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+script = ExtResource("1_87oxp")
+
+[node name="DayNightManager" type="Node" parent="." unique_id=1190468493 node_paths=PackedStringArray("env", "audio")]
+script = ExtResource("2_f3vly")
+env = NodePath("../WorldEnvironment")
+curve = SubResource("Curve_n4y2n")
+audio = NodePath("../AudioStreamPlayer3D")
+time_of_day_hours = 12.0
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=57672018]
+environment = SubResource("Environment_f3vly")
+
+[node name="ReflectionProbe" type="ReflectionProbe" parent="." unique_id=2122507234]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.32482576, 1.1906774, -0.561602)
+blend_distance = 0.77
+size = Vector3(6.535418, 4.0859833, 6.4631557)
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=965990219]
+transform = Transform3D(0.993112, 0, 0.1171695, 0, 1, 0, -0.1171695, 0, 0.993112, 0.4599687, 0.798828, 0.7660517)
+
+[node name="Room" type="CSGCombiner3D" parent="." unique_id=1064244862]
+transform = Transform3D(0.15, 0, 0, 0, 0.15, 0, 0, 0, 0.15, -0.096677184, 0.8658546, 0)
+material_override = ExtResource("5_h5yqp")
+metadata/_edit_lock_ = true
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Room" unique_id=1582814676]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.908084, -5.2202663, -3.8477173)
+size = Vector3(32.691925, 1, 32.20691)
+metadata/_edit_lock_ = true
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="Room" unique_id=1632744268]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.908084, 9.822251, -3.8477173)
+size = Vector3(32.691925, 1, 32.20691)
+metadata/_edit_lock_ = true
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Room" unique_id=263363734]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.665288, 2.3021336, -3.8477173)
+size = Vector3(1.5451813, 16.0448, 32.20691)
+metadata/_edit_lock_ = true
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="Room" unique_id=934195208]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.597351, 2.3021336, -3.8477173)
+size = Vector3(1.5451813, 16.0448, 32.20691)
+metadata/_edit_lock_ = true
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="Room" unique_id=1857504753]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8839626, 2.3021336, 11.4028015)
+size = Vector3(32.593937, 16.0448, 1.7058716)
+metadata/_edit_lock_ = true
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="Room" unique_id=1316263047]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.8839626, 2.3021336, -19.251205)
+size = Vector3(32.593937, 16.0448, 1.7058716)
+metadata/_edit_lock_ = true
+
+[node name="CSGBox3D7" type="CSGBox3D" parent="Room" unique_id=1018909931]
+transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, 8.610229, 3.699335, -19.312986)
+operation = 2
+size = Vector3(7.109131, 3.2601929, 4.538452)
+metadata/_edit_lock_ = true
+
+[node name="Bars" type="CSGCombiner3D" parent="." unique_id=1015452687]
+transform = Transform3D(0.15, 0, 0, 0, 0.15, 0, 0, 0, 0.15, 1.1809759, 1.2393767, -2.8756065)
+material_override = SubResource("StandardMaterial3D_n4y2n")
+metadata/_edit_lock_ = true
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="Bars" unique_id=10904941]
+transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, -2.5727563, 1.221324, 0)
+radius = 0.12792969
+height = 3.260498
+metadata/_edit_lock_ = true
+
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="Bars" unique_id=1943793727]
+transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, -1.6561332, 1.2257175, 0)
+radius = 0.12792969
+height = 3.269287
+metadata/_edit_lock_ = true
+
+[node name="CSGCylinder3D3" type="CSGCylinder3D" parent="Bars" unique_id=728791096]
+transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, -0.72474766, 1.2310896, 0)
+radius = 0.12792969
+height = 3.2800293
+metadata/_edit_lock_ = true
+
+[node name="CSGCylinder3D4" type="CSGCylinder3D" parent="Bars" unique_id=272449163]
+transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, 0.22531223, 1.2432966, 0)
+radius = 0.12792969
+height = 3.3044434
+metadata/_edit_lock_ = true
+
+[node name="CSGCylinder3D5" type="CSGCylinder3D" parent="Bars" unique_id=79822027]
+transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, 1.1504002, 1.2249861, 0)
+radius = 0.12792969
+height = 3.2678223
+metadata/_edit_lock_ = true
+
+[node name="CSGCylinder3D6" type="CSGCylinder3D" parent="Bars" unique_id=846004939]
+transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, 2.0513382, 1.2423201, 0)
+radius = 0.12792969
+height = 3.3024902
+metadata/_edit_lock_ = true
+
+[node name="CSGCylinder3D7" type="CSGCylinder3D" parent="Bars" unique_id=405335789]
+transform = Transform3D(0.99999976, 0, 0, 0, 0.99999976, 0, 0, 0, 0.99999976, 2.871068, 1.2579451, 0)
+radius = 0.12792969
+height = 3.3337402
+metadata/_edit_lock_ = true
+
+[node name="Wire" type="CSGCombiner3D" parent="." unique_id=1198376240]
+transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 1.1920929e-07, 1.1920929e-07, -2.3841858e-07)
+material_override = ExtResource("8_n0wq2")
+metadata/_edit_lock_ = true
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="Wire" unique_id=1374152317]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.37495598, 1.9752561, -0.7429518)
+radius = 0.02
+height = 0.5669346
+sides = 16
+metadata/_edit_lock_ = true
+
+[node name="CSGCylinder3D4" type="CSGCylinder3D" parent="Wire" unique_id=198883312]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.37495598, 1.2054067, -2.7324548)
+radius = 0.02
+height = 2.1066334
+sides = 16
+metadata/_edit_lock_ = true
+
+[node name="CSGCylinder3D9" type="CSGCylinder3D" parent="Wire" unique_id=1446536142]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 0.2963652, 1.4610425, -2.7324548)
+radius = 0.02
+height = 0.16762605
+sides = 16
+metadata/_edit_lock_ = true
+
+[node name="CSGCylinder3D3" type="CSGCylinder3D" parent="Wire" unique_id=2061183034]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.37495598, 2.2477005, -1.7418468)
+radius = 0.02
+height = 2.0194752
+sides = 16
+metadata/_edit_lock_ = true
+
+[node name="CSGCylinder3D2" type="CSGCylinder3D" parent="Wire" unique_id=175712179]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.37495598, 1.696302, -0.7429518)
+radius = 0.05
+height = 0.14236951
+sides = 16
+cone = true
+metadata/_edit_lock_ = true
+
+[node name="CSGCylinder3D5" type="CSGCylinder3D" parent="Wire" unique_id=378747898]
+transform = Transform3D(0.96841264, 0.24935304, 1.08995675e-08, 0, -4.371139e-08, 1, 0.24935304, -0.96841264, -4.233066e-08, 0.29707497, 0.17860985, -2.4037502)
+radius = 0.02
+height = 0.6728986
+sides = 16
+metadata/_edit_lock_ = true
+
+[node name="CSGCylinder3D7" type="CSGCylinder3D" parent="Wire" unique_id=51017923]
+transform = Transform3D(0.9603744, 0.27871314, 1.2182938e-08, 0, -4.371139e-08, 1, 0.27871314, -0.9603744, -4.19793e-08, 0.2300621, 0.17878953, -1.4145619)
+radius = 0.02
+height = 0.52466995
+sides = 16
+metadata/_edit_lock_ = true
+
+[node name="CSGCylinder3D8" type="CSGCylinder3D" parent="Wire" unique_id=586771374]
+transform = Transform3D(0.9998334, -0.0022182073, 0.018118875, -0.01669734, -0.5122416, 0.85867906, 0.0073765125, -0.8588386, -0.5121933, 0.15893407, 0.25172654, -1.0435551)
+radius = 0.02
+height = 0.29730296
+sides = 16
+metadata/_edit_lock_ = true
+
+[node name="CSGCylinder3D6" type="CSGCylinder3D" parent="Wire" unique_id=1312985249]
+transform = Transform3D(0.9794637, -0.20162056, -8.813116e-09, 0, -4.371139e-08, 1, -0.20162056, -0.9794637, -4.281372e-08, 0.2581595, 0.17980197, -1.8717843)
+radius = 0.02
+height = 0.44312698
+sides = 16
+metadata/_edit_lock_ = true
+
+[node name="Generator" parent="." unique_id=1096344070 instance=ExtResource("1_tt5n0")]
+transform = Transform3D(0.15, 0, 0, 0, 0.15, 0, 0, 0, 0.15, 0.095412165, 0.15841815, -0.1900925)
+
+[node name="Clock" parent="." unique_id=445085493 instance=ExtResource("5_8vaf3")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.8971143, 1.283487, -0.9124336)
+
+[node name="NeonBulb" parent="." unique_id=633555804 instance=ExtResource("2_f7m1f")]
+transform = Transform3D(0.25, 0, 0, 0, 0.25, 0, 0, 0, 0.25, 0.37481004, 1.50523, -0.74280083)
+light_loss_speed = 0.2
+
+[node name="FlipBoard" parent="." unique_id=835184861 instance=ExtResource("7_8vaf3")]
+transform = Transform3D(0.485, 0, 0, 0, 0.485, 0, 0, 0, 0.485, 0.07543898, 1.4520483, -2.6955247)
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=643095153]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4.626606)
+stream = ExtResource("8_87oxp")
+unit_size = 0.1
+
+[connection signal="time_of_day_changed" from="DayNightManager" to="Clock" method="_on_day_night_manager_time_of_day_changed"]
+[connection signal="cranked" from="Generator" to="NeonBulb" method="_on_generator_cranked"]
+[connection signal="revolutions_changed" from="Generator" to="FlipBoard" method="_on_number_go_up"]

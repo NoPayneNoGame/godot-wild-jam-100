@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://bh1nywfj783n3"]
+
+[ext_resource type="Script" uid="uid://b6vpr5ryxug37" path="res://scenes/game/cranking/flipper.gd" id="1_f531k"]
+[ext_resource type="Material" uid="uid://dosr88i83mjsu" path="res://resources/materials/black.tres" id="2_c68e2"]
+[ext_resource type="AudioStream" uid="uid://w1uidd0fxtdb" path="res://assets/sounds/254286__jagadamba__mechanical-switch.wav" id="3_hmm4e"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8vaf3"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_77eka"]
+material = SubResource("StandardMaterial3D_8vaf3")
+size = Vector3(0.48, 0.376, 0.05)
+
+[sub_resource type="BoxMesh" id="BoxMesh_f531k"]
+material = SubResource("StandardMaterial3D_8vaf3")
+size = Vector3(0.48, 0.764, 0.05)
+
+[node name="Flipper" type="Node3D" unique_id=1440734780]
+script = ExtResource("1_f531k")
+
+[node name="FlipPanel" type="Node3D" parent="." unique_id=1780768207]
+transform = Transform3D(1, 0, 0, 0, -1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0, 0)
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="FlipPanel" unique_id=1474057385]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.19581176, 0)
+mesh = SubResource("BoxMesh_77eka")
+
+[node name="Label3D" type="Label3D" parent="." unique_id=1044687671]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03358902, 0.025523722)
+shaded = true
+text = "0"
+font_size = 156
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=2010821734]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0016385019, 0)
+mesh = SubResource("BoxMesh_f531k")
+
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="." unique_id=405349090]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.009440273)
+material_override = ExtResource("2_c68e2")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="CSGCombiner3D" unique_id=1516913866]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.225, 0, 0.022)
+size = Vector3(0.025146484, 0.092163086, 0.01890564)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="CSGCombiner3D" unique_id=125087545]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.022)
+size = Vector3(0.43695068, 0.0125956535, 0.01890564)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="CSGCombiner3D" unique_id=834186873]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.225, 0, 0.022)
+size = Vector3(0.025146484, 0.092163086, 0.01890564)
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=437261196]
+stream = ExtResource("3_hmm4e")

@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://dberdt81ao5xv"]
+
+[resource]
+diffuse_mode = 1
+albedo_color = Color(1, 0.3868963, 0.28957778, 1)
+metallic = 0.58
+metallic_specular = 0.68
+roughness = 0.81
